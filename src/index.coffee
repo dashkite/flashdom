@@ -41,7 +41,7 @@ Patch =
     specifier: { node, text }
     apply: -> node.textContent = text
 
-  attribute: ( node, name, value ) -> 
+  attribute: ( node, name, value ) ->
     if value?
       name: "attribute"
       specifier: { node, name, value }
@@ -50,8 +50,8 @@ Patch =
       name: "remove attribute"
       specifier: { node, name }
       apply: -> node.removeAttribute name
-      
-  add: ( node, previous, parent ) -> 
+
+  add: ( node, previous, parent ) ->
     name: "add"
     specifier: { node, previous, parent }
     apply: ->
@@ -60,7 +60,7 @@ Patch =
       else
         parent.prepend node
 
-  move: ( node, previous, parent ) -> 
+  move: ( node, previous, parent ) ->
     name: "move"
     specifier: { node, previous, parent }
     apply: ->
@@ -71,7 +71,7 @@ Patch =
         if !( parent.firstChild == node )
           parent.prepend node
 
-  remove: ( node ) -> 
+  remove: ( node ) ->
     name: "remove"
     specifier: { node }
     apply: -> node.remove()
@@ -79,7 +79,7 @@ Patch =
 Diff =
 
   text: ( current, future ) ->
-    changed = ( current.nodeType == Types.text ) && 
+    changed = ( current.nodeType == Types.text ) &&
       ( future.nodeType == Types.text ) &&
       ( current.textContent != future.textContent )
     if changed
@@ -112,7 +112,7 @@ Diff =
     cx = Array.from current.childNodes
     fx = if Array.isArray future
       future
-    else 
+    else
       Array.from future.childNodes
     p = undefined
     for f in fx
@@ -140,10 +140,10 @@ export { patch, diff }
 flash = Fn.curry Fn.binary do ->
 
   ( Generic.make "flashdom" )
-  
+
     .define [ Node, Node ], ( target, node ) ->
       patch diff target, [ node ]
-      
+
     .define [ Node, Array ], ( target, nodes ) ->
       patch diff target, nodes
 
@@ -153,8 +153,8 @@ flash = Fn.curry Fn.binary do ->
         .body
         .children
       flash target, [ elements... ]
-        
-    .define [ String, ( -> true ) ], ( target, html ) ->
+
+    .define [ String, ( -> true )], ( target, html ) ->
         if ( target = $ target )?
           flash target, html
 
